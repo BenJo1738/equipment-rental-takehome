@@ -41,8 +41,10 @@
     let equipmentList = [];
 
     async function loadEquipment() {
-      const res = await fetch("/api/equipment");
-      equipmentList = await res.json();
+     const res = await fetch("/api/equipment");
+      const all = await res.json();
+      // Equipment under maintenance can't be booked, so don't offer it as an option.
+      equipmentList = all.filter(item => item.status === "available");
       const select = document.getElementById("equipment");
       select.innerHTML = "";
       equipmentList.forEach(item => {
